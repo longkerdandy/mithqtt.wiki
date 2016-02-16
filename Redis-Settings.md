@@ -5,8 +5,55 @@ Redis database is mandatory for mithqtt. Client's session state, subscriptions, 
 
 Mithqtt broker and http interface use **redis.properties** to config redis database. For the standalone setup, you need config settings below:
 
-The implementation class name should be RedisSyncSingleStorage.
+The implementation class name should be _RedisSyncSingleStorage_.
 
     # Storage implementation (full qualified class name)
     storage.sync.class = com.github.longkerdandy.mithqtt.storage.redis.sync.RedisSyncSingleStorage
+
+The redis server type should be _single_.
+
+    redis.type = single
+
+Set the correct redis server address, it should be a single IP address.
+
+    redis.address = 127.0.0.1:6379
+
+Set the redis database number, 0 is the default database.
+
+    redis.database = 0
+
+Set the redis server password, leave blank if you didn't config redis password.
+
+    redis.password =
+
+
+##### Redis Master Slave Setup
+[Install](http://redis.io/download) and [config](http://redis.io/topics/replication) redis database as master-slave replication servers. Master-Slave setup has no automatic fail-over, if your master server goes offline, you have to manually switch to your replication server, however persisted data will not lost. Master-Slave setup is acceptable for production enviroment.
+
+Mithqtt broker and http interface use **redis.properties** to config redis database. For the master-slave setup, you need config settings below:
+
+The implementation class name should be _RedisSyncMasterSlaveStorage_.
+
+    # Storage implementation (full qualified class name)
+    storage.sync.class = com.github.longkerdandy.mithqtt.storage.redis.sync.RedisSyncMasterSlaveStorage
+
+The redis server type should be _master_slave_.
+
+    redis.type = master_slave
+
+Set the correct redis master server address, it should be a single IP address.
+
+    redis.address = 127.0.0.1:6379
+
+Set the redis database number, 0 is the default database.
+
+    redis.database = 0
+
+Set the redis server password, leave blank if you didn't config redis password.
+
+    redis.password =
+
+You can tweak redis read from setting, but make sure you understand both advantage and disadvantage.
+
+    redis.read = master
 
