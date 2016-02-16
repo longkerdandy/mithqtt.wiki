@@ -91,3 +91,33 @@ Set the sentinel master group name
 You can tweak redis read from setting, but make sure you understand both advantage and disadvantage.
 
     redis.read = master
+
+### Redis Cluster Setup
+[Install](http://redis.io/download) and [config](http://redis.io/topics/cluster-tutorial) redis database as cluster, only redis 3.0 above support cluster mode. Cluster setup has automatic fail-over, there will be no single point failure, and combined with slave servers to prevent data loss. Cluster setup provided better performance and is recommended for production enviroment.
+
+Mithqtt broker and http interface use **redis.properties** to config redis database. For the cluster setup, you need config settings below:
+
+The implementation class name should be _RedisSyncClusterStorage_.
+
+    # Storage implementation (full qualified class name)
+    storage.sync.class = com.github.longkerdandy.mithqtt.storage.redis.sync.RedisSyncClusterStorage
+
+The redis server type should be _cluster_.
+
+    redis.type = cluster
+
+Set the correct redis master server addresses, Slave server addresses are optional.
+
+    redis.address = 192.168.0.10:6379,192.168.0.12:6379
+
+Set the redis database number, 0 is the default database.
+
+    redis.database = 0
+
+Set the redis server password, leave blank if you didn't config redis password.
+
+    redis.password =
+
+You can tweak redis read from setting, but make sure you understand both advantage and disadvantage.
+
+    redis.read = master
