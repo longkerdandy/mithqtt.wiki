@@ -16,7 +16,7 @@ The redis server type should be _single_.
 
 Set the correct redis server address, it should be a single IP address.
 
-    redis.address = 127.0.0.1:6379
+    redis.address = 192.168.0.10:6379
 
 Set the redis database number, 0 is the default database.
 
@@ -41,9 +41,9 @@ The redis server type should be _master_slave_.
 
     redis.type = master_slave
 
-Set the correct redis master server address, it should be a single IP address.
+Set the correct redis master and slave server addresses, the first one should be the master IP address. Slave server addresses are optional.
 
-    redis.address = 127.0.0.1:6379
+    redis.address = 192.168.0.10:6379,192.168.0.11:6379
 
 Set the redis database number, 0 is the default database.
 
@@ -57,3 +57,6 @@ You can tweak redis read from setting, but make sure you understand both advanta
 
     redis.read = master
 
+
+##### Redis Master Slave with Sentinel Setup
+[Install](http://redis.io/download) and [config](http://redis.io/topics/sentinel) redis database as master-slave with sentinel. Sentinel setup has automatic fail-over, if your master server goes offline, one of the slave server will be promoted to master server, no data will lost. Sentinel setup is recommended for production enviroment.
