@@ -1,9 +1,9 @@
-Redis database is mandatory for mithqtt. Client's session state, subscriptions, in-flight messages and etc are persisted in redis. Both mithqtt broker and mithqtt http interface requires redis database. Redis version 2.8.x, 3.0.x are supported at the moment.
+Redis database is mandatory for mithqtt. Client's session state, subscriptions, in-flight messages and etc are persisted in redis. Both mithqtt broker and mithqtt http requires redis database. Redis version 2.8.x, 3.0.x are supported at the moment.
 
 ### Redis Standalone Setup
 [Install](http://redis.io/download) and [config](http://redis.io/topics/config) redis database as standalone server. Standalone means there will be no fail-over, if your redis server goes offline new incoming messages will be dropped, if your redis server is broken data maybe lost. So standalone setup is not recommended for production enviroment.
 
-Mithqtt broker and http interface use **redis.properties** to config redis database. For the standalone setup, you need config settings below:
+Mithqtt broker and http use **redis.properties** to config redis database. For the standalone setup, you need config settings below:
 
 The implementation class name should be _RedisSyncSingleStorage_.
 
@@ -30,7 +30,7 @@ Set the redis server password, leave blank if you didn't config redis password.
 ### Redis Master Slave Setup
 [Install](http://redis.io/download) and [config](http://redis.io/topics/replication) redis database as master-slave replication servers. Master-Slave setup has no automatic fail-over, if your master server goes offline, you have to manually switch to your replication server, however persisted data will not lost. Master-Slave setup is acceptable for production enviroment.
 
-Mithqtt broker and http interface use **redis.properties** to config redis database. For the master-slave setup, you need config settings below:
+Mithqtt broker and http use **redis.properties** to config redis database. For the master-slave setup, you need config settings below:
 
 The implementation class name should be _RedisSyncMasterSlaveStorage_.
 
@@ -61,7 +61,7 @@ You can tweak redis read from setting, but make sure you understand both advanta
 ### Redis Master Slave with Sentinel Setup
 [Install](http://redis.io/download) and [config](http://redis.io/topics/sentinel) redis database as master-slave with sentinel. Sentinel setup has automatic fail-over, if your master server goes offline, one of the slave server will be promoted to master server, no data will lost. Sentinel setup is recommended for production enviroment.
 
-Mithqtt broker and http interface use **redis.properties** to config redis database. For the sentinel setup, you need config settings below:
+Mithqtt broker and http use **redis.properties** to config redis database. For the sentinel setup, you need config settings below:
 
 The implementation class name should be _RedisSyncSentinelStorage_.
 
@@ -95,7 +95,7 @@ You can tweak redis read from setting, but make sure you understand both advanta
 ### Redis Cluster Setup
 [Install](http://redis.io/download) and [config](http://redis.io/topics/cluster-tutorial) redis database as cluster, only redis 3.0 above support cluster mode. Cluster setup has automatic fail-over, there will be no single point failure, and combined with slave servers to prevent data loss. Cluster setup provided better performance and is recommended for production enviroment.
 
-Mithqtt broker and http interface use **redis.properties** to config redis database. For the cluster setup, you need config settings below:
+Mithqtt broker and http use **redis.properties** to config redis database. For the cluster setup, you need config settings below:
 
 The implementation class name should be _RedisSyncClusterStorage_.
 
