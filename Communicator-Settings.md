@@ -1,7 +1,7 @@
 Communicator implmentations are based on exist message oriented middleware, mithqtt nodes (broker and http) pass internal messages to each other through communicator, and user application consume MQTT event from communicator. Communicator is designed to be pluggable, currently we provide [Hazelcast](http://hazelcast.org/), [RabbitMQ](http://www.rabbitmq.com/), [Kafka](http://kafka.apache.org/) based implementations, but user can also write his own implementation fulfill Communicator Api.
 
-### How to choose communicator implementation
-Basically you choose the communicator implementation based on its underlying features. If you already use one of MOM (eg. RabbitMQ) in your architecture, it would be a good idea to use the communicator based on it. We will go briefly each implementation below, but we suggest reading MOM's official docuements.
+### Choose Communicator Implementations
+The idea is choosing the communicator implementation based on its underlying features, let's say whether you want to use Hazelcast, RabbitMQ, Kafka. We will go briefly each implementation below, but we suggest reading MOM's official docuements.
 
 ### Hazelcast Communicator Setup
 [Hazelcast](http://hazelcast.org/) is not really a MOM, the official called itself as in-memory data grid, and offers lots of features. Mithqtt communicator only use small part ot it, although hazelcast provides Topic and Queue out of box, we use the [RingBuffer](http://docs.hazelcast.org/docs/latest/manual/html-single/index.html#ringbuffer) to implement communicator. The reason we choose RingBuffer over Topic and Queue is, we want to give more control to user application on howto read MQTT messages. From a RingBuffer, hazelcast clients can read message in a fan-out way or a round-robin way or combined.
