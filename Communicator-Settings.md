@@ -11,4 +11,11 @@ The idea is choosing the communicator implementation based on its underlying fea
 **Disadvantage:** When initializing hazelcast communicator will try to read from RingBuffer at its last position. 
 The default **HazelcastApplicationCommunicator** for user application, when recovers from failure, may missed some mqtt messages. To overcome this, user have to write his own client with more complicated logic (like saving the reader index somethere).
 
-Mithqtt broker, http, application use the **communicator.properties** file to configure communicator.
+Mithqtt broker, http, application use the **communicator.properties** file to configure communicator. Rename the sample configuration file **communicator.hazelcast.properties** to **communicator.properties** and update the required settings:
+
+The implementation class name for broker should be _HazelcastBrokerCommunicator_.
+The implementation class name for http should be _HazelcastHttpCommunicator_.
+The implementation class name for application should be _HazelcastApplicationCommunicator_. (Or write your own client based on official hazelcast client)
+
+    # Communicator implementation (full qualified class name)
+    communicator.class = com.github.longkerdandy.mithqtt.communicator.hazelcast.broker.HazelcastBrokerCommunicator
