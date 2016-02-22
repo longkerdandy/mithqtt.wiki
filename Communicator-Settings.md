@@ -10,3 +10,5 @@ The idea is choosing the communicator implementation based on its underlying fea
 
 **Disadvantage:** When initializing hazelcast communicator will try to read from RingBuffer at its last position. 
 The default **HazelcastApplicationCommunicator** for user application, when recovers from failure, may missed some mqtt messages. To overcome this, user have to write his own client with more complicated logic (like saving the reader index somethere).
+
+Mithqtt broker, http, application use the **communicator.properties** file to configure communicator.
