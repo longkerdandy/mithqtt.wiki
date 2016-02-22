@@ -13,9 +13,9 @@ The default **HazelcastApplicationCommunicator** for user application, when reco
 
 Mithqtt broker, http, application use the **communicator.properties** file to configure communicator. Rename the sample configuration file **communicator.hazelcast.properties** to **communicator.properties** and update the required settings:
 
-The implementation class name for broker should be _HazelcastBrokerCommunicator_.
-The implementation class name for http should be _HazelcastHttpCommunicator_.
-The implementation class name for application should be _HazelcastApplicationCommunicator_. (Or write your own client based on official hazelcast client)
+* The implementation class name for broker should be _HazelcastBrokerCommunicator_.
+* The implementation class name for http should be _HazelcastHttpCommunicator_.
+* The implementation class name for application should be _HazelcastApplicationCommunicator_. (Or write your own client based on official hazelcast client)
 
     # Communicator implementation (full qualified class name)
     communicator.class = com.github.longkerdandy.mithqtt.communicator.hazelcast.broker.HazelcastBrokerCommunicator
