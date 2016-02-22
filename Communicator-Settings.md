@@ -8,4 +8,5 @@ The idea is choosing the communicator implementation based on its underlying fea
 
 **Advantage:** Hazelcast communicator is self contained, no 3rd party server needed, simplely up and running.
 
-**Disadvantage:** Hazelcast communicator reads the RingBuffer from the last position when starts, we doing this to prevent duplicated messages sent after system failure, if broker or http node goes down, messages send through communicator may lost, but still saved as in-flight messages and will be re-send as MQTT specification. However if you use the **HazelcastApplicationCommunicator** we provided for user application and your application goes down, you are likeliy lost some messages forever. You can overcome this by writing your own application communicator.
+**Disadvantage:** When initializing hazelcast communicator will try to read from RingBuffer at its last position. 
+The default **HazelcastApplicationCommunicator** for user application, when recovers from failure, may missed some mqtt messages. To overcome this, user have to write his own client with more complicated logic (like saving the reader index somethere).
