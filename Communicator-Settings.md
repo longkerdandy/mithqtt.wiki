@@ -6,6 +6,7 @@ The idea is choosing the communicator implementation based on its underlying fea
 ### Hazelcast Communicator Setup
 [Hazelcast](http://hazelcast.org/) is an in-memory data grid which offers lots of features. Our communicator implementation only uses the [RingBuffer](http://docs.hazelcast.org/docs/latest/manual/html-single/index.html#ringbuffer). Hazelcast communicator is the default communicator implementation.
 
+
 **Advantage:** Hazelcast communicator is self contained, no 3rd party server needed, simplely up and running.
 
 **Disadvantage:** When initializing hazelcast communicator will try to read from RingBuffer at its last position. 
@@ -13,9 +14,11 @@ The default **HazelcastApplicationCommunicator** for user application, when reco
 
 Mithqtt broker, http, application use the **communicator.properties** file to configure communicator. Rename the sample configuration file **communicator.hazelcast.properties** to **communicator.properties** and update the required settings:
 
-* The implementation class name for broker should be _HazelcastBrokerCommunicator_.
-* The implementation class name for http should be _HazelcastHttpCommunicator_.
-* The implementation class name for application should be _HazelcastApplicationCommunicator_. (Or write your own client based on official hazelcast client)
+The implementation class name for broker should be _HazelcastBrokerCommunicator_.
+
+The implementation class name for http should be _HazelcastHttpCommunicator_.
+
+The implementation class name for application should be _HazelcastApplicationCommunicator_. (Or write your own client based on official hazelcast client)
 
     # Communicator implementation (full qualified class name)
     communicator.class = com.github.longkerdandy.mithqtt.communicator.hazelcast.broker.HazelcastBrokerCommunicator
