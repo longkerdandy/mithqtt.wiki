@@ -4,8 +4,8 @@ Communicator implmentations are based on exist message oriented middleware, mith
 The idea is choosing the communicator implementation based on its underlying features, let's say whether you want to use Hazelcast, RabbitMQ, Kafka. We will briefly go through each implementation below, but we suggest reading theirs official docuements.
 
 ### Hazelcast Communicator Setup
-[Hazelcast](http://hazelcast.org/) is an in-memory data grid which offers lots of features. Our communicator implementation only uses the [RingBuffer](http://docs.hazelcast.org/docs/latest/manual/html-single/index.html#ringbuffer).
+[Hazelcast](http://hazelcast.org/) is an in-memory data grid which offers lots of features. Our communicator implementation only uses the [RingBuffer](http://docs.hazelcast.org/docs/latest/manual/html-single/index.html#ringbuffer). Hazelcast communicator is the default communicator implementation.
 
-**Advantage:** Hazelcast communicator is the default communicator implementation, because it is easily to setup so we can give user a quick start.
+**Advantage:** Hazelcast communicator is self contained, no 3rd party server needed, simplely up and running.
 
 **Disadvantage:** Hazelcast communicator reads the RingBuffer from the last position when starts, we doing this to prevent duplicated messages sent after system failure, if broker or http node goes down, messages send through communicator may lost, but still saved as in-flight messages and will be re-send as MQTT specification. However if you use the **HazelcastApplicationCommunicator** we provided for user application and your application goes down, you are likeliy lost some messages forever. You can overcome this by writing your own application communicator.
